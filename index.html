@@ -68,6 +68,18 @@ section{padding:140px 0;border-top:1px solid var(--line)}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:30px;border-top:1px solid var(--line);flex-wrap:wrap}
 .sum b{font:400 40px 'Tenor Sans'}
 /* хронология */
+.life{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:24px;margin-top:100px;align-items:end}
+.life figure{margin:0;position:relative;overflow:hidden}
+.life img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) contrast(1.05)}
+.life .l1{grid-row:span 2;aspect-ratio:4/3}.life .l2{aspect-ratio:3/4;max-width:340px}
+.life figcaption{position:absolute;left:16px;bottom:14px;color:var(--tx);background:rgba(11,12,14,.7);padding:6px 10px;font-size:11px}
+.life .lq{font:400 clamp(24px,2.4vw,34px)/1.25 'Tenor Sans';color:var(--tx)}.life .lq i{color:var(--acc);font-style:normal}
+.arch{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;margin-top:60px;align-items:center}
+.arch figure{margin:0;position:relative;overflow:hidden;background:#d8d2c4}
+.arch .a1{aspect-ratio:16/10}.arch .a1 img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.2)}
+.arch .a2{aspect-ratio:1;border-radius:50%;background:#7a7975}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch figcaption{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:5px 9px}
 .tl{display:flex;gap:0;margin-top:70px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}
 .tl div{min-width:260px;flex:1;padding:30px 30px 0 0;position:relative}
 .tl div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--acc)}
@@ -80,6 +92,7 @@ section{padding:140px 0;border-top:1px solid var(--line)}
 .ok{display:none;border:1px solid var(--acc);padding:40px}.ok h3{font-size:32px;margin-bottom:10px;color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:30px 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .rv{opacity:0;transform:translateY(30px);transition:1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.life{grid-template-columns:1fr}.life .l1{grid-row:auto}.life .l2{max-width:none;aspect-ratio:4/3}.arch{grid-template-columns:1fr}.arch .a2{max-width:300px;margin:0 auto;width:100%}}
 @media(max-width:960px){.w{padding:0 20px}.hd nav{display:none}.hero{grid-template-columns:1fr;padding-top:90px}.hero .l{padding:20px;order:2}.hero .r{min-height:58vh}
  .time{position:static;text-align:left;padding:0 20px 40px;order:3}.watch{width:58vw}
  section{padding:90px 0}.feat{grid-template-columns:1fr 1fr;row-gap:40px}.mech,.cg,.bout{grid-template-columns:1fr;gap:40px}.feat b{font-size:40px}}
@@ -99,6 +112,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}footer .w{display:flex;ju
  <p class="mono rv">01 — Философия</p>
  <h2 class="h2 rv" style="margin-top:24px">Мы делаем часы, которые не нужно заряжать, обновлять и менять каждые три года</h2>
  <div class="feat"><div class="rv"><span class="mono">Запас хода</span><b>72 ч</b><p>Снимите в пятницу — в понедельник они всё ещё идут.</p></div><div class="rv"><span class="mono">Точность</span><b>±4 с</b><p>В сутки, после регулировки в пяти положениях.</p></div><div class="rv"><span class="mono">Водозащита</span><b>100 м</b><p>Винтовая заводная головка, сапфир с двух сторон.</p></div><div class="rv"><span class="mono">Гарантия</span><b>10 лет</b><p>И бесплатное обслуживание механизма каждые 5 лет.</p></div></div>
+ <div class="life"><figure class="l1 rv"><img src="img/p13.webp" alt="Часы на руке за рулём" loading="lazy"><figcaption class="mono">Meridian 39 · кожа cognac</figcaption></figure><figure class="l2 rv"><img src="img/p4.webp" alt="Циферблат из мрамора" loading="lazy"><figcaption class="mono">Лимитированная серия «Мрамор»</figcaption></figure><p class="lq rv">«Часы, которые<br>замечают <i>не сразу</i> —<br>и помнят долго»</p></div>
 </div></section>
 
 <section id="mech"><div class="w mech">
@@ -123,6 +137,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}footer .w{display:flex;ju
 
 <section id="hist"><div class="w">
  <p class="mono rv">04 — Мануфактура</p><h2 class="h2 rv" style="margin-top:24px">Маленькая мастерская на Дорчоле, где делают большие вещи</h2>
+ <div class="arch rv"><figure class="a1"><img src="img/p22.webp" alt="Чертёж часового механизма" loading="lazy"></figure><figure class="a2"><img src="img/p10.webp" alt="Карманные часы XVIII века из коллекции мастерской" loading="lazy"><figcaption class="mono">Из реставрационного архива · 1760-е</figcaption></figure></div>
  <div class="tl rv"><div><b>2017</b><p>Два часовщика открывают мастерскую по реставрации винтажных часов.</p></div><div><b>2020</b><p>Первый собственный корпус — серия из 30 экземпляров разошлась за неделю.</p></div><div><b>2023</b><p>Калибр OR-01: модификация с нашим мостом, ротором и отделкой.</p></div><div><b>2026</b><p>Meridian — коллекция с конфигуратором и бутиком в Белграде.</p></div></div>
 </div></section>
 
