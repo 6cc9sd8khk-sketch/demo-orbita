@@ -88,8 +88,8 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 /* ---------- курсор и магнит ---------- */
 if(fine&&!reduce){
   const cur=$('#cur'),dot=$('#curd'),lab=$('#curl');
-  const cx=gsap.quickTo(cur,'x',{duration:.55,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.55,ease:'power3'});
-  const dx=gsap.quickTo(dot,'x',{duration:.1}),dy=gsap.quickTo(dot,'y',{duration:.1});
+  const cx=gsap.quickTo(cur,'x',{duration:.12,ease:'power2'}),cy=gsap.quickTo(cur,'y',{duration:.12,ease:'power2'});
+  const dx=v=>gsap.set(dot,{x:v}),dy=v=>gsap.set(dot,{y:v});
   addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY);dx(e.clientX);dy(e.clientY)});
   document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');
     if(t){lab.textContent=t.dataset.cur;cur.classList.add('big')}else cur.classList.remove('big');
