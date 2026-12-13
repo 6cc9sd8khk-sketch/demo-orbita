@@ -286,3 +286,11 @@ em{font-style:italic;font-family:var(--serif);color:var(--acc)}
   .rvl{clip-path:none}.ed img,.man-g img{transform:none}
 }
 .cur.hov{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--acc)}
+
+/* системный курсор; над [data-cur] — только подпись рядом с ним, без задержки */
+.cur{width:0!important;height:0!important;margin:0!important;border:0!important;background:none!important;display:block!important;place-items:initial}
+.cur-dot{display:none!important}
+.cur-l{position:absolute;left:16px;top:14px;padding:7px 12px;border-radius:99px;background:var(--acc);color:#111;white-space:nowrap;transform:scale(.6);transform-origin:0 0;transition:opacity .15s,transform .2s var(--ease)}
+.cur.big .cur-l{transform:none}
+@media (hover:hover) and (pointer:fine){body{cursor:auto}a,button,.hot{cursor:pointer}}
+@media not ((hover:hover) and (pointer:fine)){.cur{display:none!important}}

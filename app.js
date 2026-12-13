@@ -77,18 +77,18 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
 /* ---------- плавный скролл ---------- */
 let lenis=null;
 if(!reduce){
-  lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+  lenis=new Lenis({lerp:.2,wheelMultiplier:1.05});gsap.globalTimeline.timeScale(1.3);
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   lenis.stop();
 }
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:$(id);if(t===null)return;
-  e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.6}):(t===0?scrollTo({top:0}):t.scrollIntoView())}));
+  e.preventDefault();lenis?lenis.scrollTo(t,{duration:.8}):(t===0?scrollTo({top:0}):t.scrollIntoView())}));
 
 /* ---------- курсор и магнит ---------- */
 if(fine&&!reduce){
   const cur=$('#cur'),dot=$('#curd'),lab=$('#curl');
-  const cx=gsap.quickTo(cur,'x',{duration:.12,ease:'power2'}),cy=gsap.quickTo(cur,'y',{duration:.12,ease:'power2'});
+  const cx=v=>gsap.set(cur,{x:v}),cy=v=>gsap.set(cur,{y:v});
   const dx=v=>gsap.set(dot,{x:v}),dy=v=>gsap.set(dot,{y:v});
   addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY);dx(e.clientX);dy(e.clientY)});
   document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');
