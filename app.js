@@ -23,7 +23,7 @@ $('#ctrack').innerHTML=COL.map((c,i)=>`<article class="card" data-cur="${c.n}" s
 
 /* ---------- живое время ---------- */
 const live=()=>$$('svg[data-live]');
-function tick(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'}));const ms=Date.now()%1000;
+function tick(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Moscow'}));const ms=Date.now()%1000;
   const s=n.getSeconds()+ms/1000,m=n.getMinutes()+s/60,h=n.getHours()%12+m/60;
   live().forEach(sv=>{sv.querySelectorAll('.hh').forEach(g=>g.setAttribute('transform',`rotate(${h*30} 200 200)`));
     sv.querySelectorAll('.hm').forEach(g=>g.setAttribute('transform',`rotate(${m*6} 200 200)`));
@@ -36,7 +36,7 @@ const MP=[['Баланс',259,154,'Сердце часов: 28 800 полуко�
  ['Колёсная передача',150,160,'Шестерни с ручной отделкой «солнечное зерно» передают энергию от барабана к спуску.'],
  ['Заводной барабан',245,250,'Двойной барабан хранит энергию на 72 часа — можно снять часы на все выходные.'],
  ['Мост с подписью',200,284,'Каждый мост вручную подписывает мастер, который собрал механизм. Номер экземпляра — на крышке.'],
- ['Ротор',200,96,'Вольфрамовый ротор с гравировкой «Côtes de Belgrade» заводит пружину от движений руки.']];
+ ['Ротор',200,96,'Вольфрамовый ротор с гравировкой «Côtes de Moscou» заводит пружину от движений руки.']];
 const mv=Watch.layers({id:'cal',metal:'steel',dial:'obsidian'}).move;
 const rotor=`<g class="rot" style="transform-origin:200px 200px"><path d="M200 200 L${200-128} 200 A128 128 0 0 1 ${200+128} 200Z" fill="rgba(60,64,70,.55)" stroke="rgba(217,179,124,.35)"/>${Array.from({length:8},(_,i)=>`<path d="M${200-120+i*30} 200 A${128-i*14} ${128-i*14} 0 0 1 ${200+120-i*30} 200" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="6"/>`).join('')}</g>`;
 $('#cal').innerHTML=`<g transform="translate(250 250) scale(1.62) translate(-200 -200)">${mv}${rotor}${MP.map((p,i)=>`<g class="hot${i?'':' on'}" data-i="${i}" role="button" tabindex="0" aria-label="${p[0]}"><circle class="r1" cx="${p[1]}" cy="${p[2]}" r="11"/><circle class="r2" cx="${p[1]}" cy="${p[2]}" r="8.5"/><text x="${p[1]}" y="${p[2]+3}" text-anchor="middle">${i+1}</text></g>`).join('')}</g>`;

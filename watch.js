@@ -56,7 +56,7 @@ function dialL(o){const id=o.id,R=(o.r||150)*.9,D=DIAL[o.dial]||DIAL.obsidian;
   s+=`<rect x="${f(200+R*.58)}" y="191" width="26" height="18" rx="2" fill="${o.dial==='opal'?'#fff':'#F1EDE4'}" stroke="url(#ix${id})" stroke-width="1.5"/>
   <text x="${f(200+R*.58+13)}" y="204.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1a1a1a">${d}</text>
   <text x="200" y="${f(200-R*.44)}" text-anchor="middle" fill="${D.ink}" font-family="Tenor Sans,serif" font-size="${f(R*.12)}" letter-spacing="5">ORBITA</text>
-  <text x="200" y="${f(200-R*.44+13)}" text-anchor="middle" fill="${D.ink}" fill-opacity=".6" font-family="IBM Plex Mono,monospace" font-size="${f(R*.045)}" letter-spacing="2">BEOGRAD</text>
+  <text x="200" y="${f(200-R*.44+13)}" text-anchor="middle" fill="${D.ink}" fill-opacity=".6" font-family="IBM Plex Mono,monospace" font-size="${f(R*.045)}" letter-spacing="2">MOSCOW</text>
   <text x="200" y="${f(200+R*.46)}" text-anchor="middle" fill="${D.acc}" font-family="IBM Plex Mono,monospace" font-size="${f(R*.055)}" letter-spacing="3">MERIDIAN · AUTOMATIC</text>`;
   return s}
 
@@ -100,7 +100,7 @@ function backL(o){const id=o.id,r=o.r||150;
   return `<defs>${grads(id,o.metal)}<path id="tp${id}" d="M200 ${200-r*.8} a${r*.8} ${r*.8} 0 1 1 -0.01 0"/></defs>
   <circle cx="200" cy="200" r="${r}" fill="url(#mt${id})"/>
   <circle cx="200" cy="200" r="${r*.62}" fill="#0f1114" stroke="rgba(255,255,255,.3)"/>
-  <text font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="4" fill="rgba(0,0,0,.55)"><textPath href="#tp${id}">ORBITA · MERIDIAN · Nº 118 / 300 · BEOGRAD · SAPPHIRE · 100 M ·</textPath></text>`}
+  <text font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="4" fill="rgba(0,0,0,.55)"><textPath href="#tp${id}">ORBITA · MERIDIAN · Nº 118 / 300 · MOSCOW · SAPPHIRE · 100 M ·</textPath></text>`}
 
 function svgWrap(inner){return inner}
 window.Watch={
