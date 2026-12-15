@@ -30,7 +30,7 @@ function tick(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Eu
   live().forEach(sv=>{sv.querySelectorAll('.hh').forEach(g=>g.setAttribute('transform',`rotate(${h*30} 200 200)`));
     sv.querySelectorAll('.hm').forEach(g=>g.setAttribute('transform',`rotate(${m*6} 200 200)`));
     sv.querySelectorAll('.hs').forEach(g=>g.setAttribute('transform',`rotate(${s*6} 200 200)`));});
-  $('#clk').textContent=n.toLocaleTimeString('ru-RU');requestAnimationFrame(tick)}
+  $('#clk').textContent=n.toLocaleTimeString('ru-RU');ORB.ready?setTimeout(tick,1000-Date.now()%1000):requestAnimationFrame(tick)}
 tick();
 
 /* ---------- калибр ---------- */
@@ -189,13 +189,11 @@ function init(){
     mq.timeScale(gsap.utils.clamp(-7,7,v/200||1));sk(gsap.utils.clamp(-8,8,-v/260));
     calm&&calm.kill();calm=gsap.delayedCall(.15,()=>{gsap.to(mq,{timeScale:self.direction>0?1:-1,duration:1.2});sk(0)})}});
 
-  // КОЛЛЕКЦИЯ — горизонтально
-  const track=$('#ctrack'),pin=$('.col-pin'),cards=$$('.card');
-  const dist=()=>track.scrollWidth-innerWidth;
-  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#col',start:'top top',end:()=>'+='+dist(),pin:pin,scrub:1,invalidateOnRefresh:true,
-    onUpdate:self=>{const i=Math.min(3,Math.round(self.progress*3));$('#cidx').textContent='0'+(i+1);
-      gsap.set('#cbar',{scaleX:self.progress});pin.style.backgroundColor=COL[i].bg}}});
-  cards.forEach(c=>gsap.fromTo(c.querySelector('img'),{rotation:-35,scale:.78},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'left 35%',scrub:true}}));
+  // КОЛЛЕКЦИЯ — сетка (на телефоне лёгкая лента со свайпом, без закрепления)
+  gsap.from('.card',{y:60,opacity:0,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#ctrack',start:'top 82%'}});
+  const track=$('#ctrack');
+  track.addEventListener('scroll',()=>{const max=track.scrollWidth-track.clientWidth;const p=max>0?track.scrollLeft/max:0;
+    $('#cidx').textContent='0'+(Math.min(3,Math.round(p*3))+1);$('#cbar').style.transform=`scaleX(${p})`},{passive:true});
 
   // фото: раскрытие маской
   $$('.rvl').forEach(f=>{const img=f.querySelector('img');
