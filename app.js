@@ -6,8 +6,10 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 gsap.registerPlugin(ScrollTrigger,SplitText);
 
 /* ---------- часы: рисуем ---------- */
-$('#hw').innerHTML=Watch.full({id:'hero',metal:'steel',dial:'obsidian'});
-$('#hw').dataset.live='1';
+$('#hws').innerHTML=Watch.full({id:'hero',metal:'steel',dial:'obsidian'});
+$('#hws').dataset.live='1';
+const ORB=window.ORB=window.ORB||{};
+ORB.xp={tilt:0,spin:0,ex:0,scale:1,active:-1};
 
 const L=Watch.layers({id:'xp',metal:'steel',dial:'obsidian'});
 const ORDER=['back','move','dial','hands','case','glass'];   // снизу вверх
@@ -18,7 +20,7 @@ const COL=[
  {n:'Adriatica',dial:'adriatic',metal:'steel',glow:'rgba(70,150,205,.6)',bg:'#0a1219',d:'Сталь · синий цвета залива',p:'€ 3 900'},
  {n:'Oliva',dial:'olive',metal:'bronze',glow:'rgba(150,175,100,.5)',bg:'#0e110b',d:'Бронза · оливковый, патина со временем',p:'€ 4 180'},
  {n:'Opal',dial:'opal',metal:'rose',glow:'rgba(245,205,180,.5)',bg:'#15110f',d:'Розовое золото · опаловый',p:'€ 6 300'}];
-$('#ctrack').innerHTML=COL.map((c,i)=>`<article class="card" data-cur="${c.n}" style="--glow:${c.glow}"><div class="card-v"><span class="card-n">0${i+1} / 04</span><svg viewBox="0 0 400 400">${Watch.full({id:'c'+i,metal:c.metal,dial:c.dial,t:[10,9,36]})}</svg></div>
+$('#ctrack').innerHTML=COL.map((c,i)=>`<article class="card" data-cur="${c.n}" style="--glow:${c.glow}"><div class="card-v"><span class="card-n">0${i+1} / 04</span><img src="img/r-${c.dial}.webp?v=1" alt="ORBITA Meridian ${c.n} — ${c.d}" loading="lazy" width="1000" height="870"></div>
  <div class="card-i"><div><h3>${c.n}</h3><p>${c.d}</p></div><b>${c.p}</b></div></article>`).join('');
 
 /* ---------- живое время ---------- */
@@ -41,7 +43,8 @@ const mv=Watch.layers({id:'cal',metal:'steel',dial:'obsidian'}).move;
 const rotor=`<g class="rot" style="transform-origin:200px 200px"><path d="M200 200 L${200-128} 200 A128 128 0 0 1 ${200+128} 200Z" fill="rgba(60,64,70,.55)" stroke="rgba(217,179,124,.35)"/>${Array.from({length:8},(_,i)=>`<path d="M${200-120+i*30} 200 A${128-i*14} ${128-i*14} 0 0 1 ${200+120-i*30} 200" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="6"/>`).join('')}</g>`;
 $('#cal').innerHTML=`<g transform="translate(250 250) scale(1.62) translate(-200 -200)">${mv}${rotor}${MP.map((p,i)=>`<g class="hot${i?'':' on'}" data-i="${i}" role="button" tabindex="0" aria-label="${p[0]}"><circle class="r1" cx="${p[1]}" cy="${p[2]}" r="11"/><circle class="r2" cx="${p[1]}" cy="${p[2]}" r="8.5"/><text x="${p[1]}" y="${p[2]+3}" text-anchor="middle">${i+1}</text></g>`).join('')}</g>`;
 $('#ml').innerHTML=MP.map((p,i)=>`<button type="button" class="cal-i${i?'':' on'}" data-i="${i}"><span class="mono">0${i+1}</span><h3>${p[0]}</h3><p>${p[3]}</p></button>`).join('');
-function pick(i){$$('.hot,.cal-i').forEach(e=>e.classList.toggle('on',+e.dataset.i===i))}
+function pick(i){$$('.hot,.cal-i').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));ORB.onPick&&ORB.onPick(i)}
+ORB.pick=pick;
 $('#cal').addEventListener('click',e=>{const g=e.target.closest('.hot');if(g)pick(+g.dataset.i)});
 $('#cal').addEventListener('keydown',e=>{const g=e.target.closest('.hot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
 $('#ml').addEventListener('click',e=>{const g=e.target.closest('.cal-i');if(g)pick(+g.dataset.i)});
@@ -62,6 +65,7 @@ function draw(anim){sw('#oc',OC,'c',2);sw('#od',OD,'d',2);sw('#os',OS,'s',1);
   const eng=$('#eg').value.trim();price=3900+OC[st.c][3]+OS[st.s][2]+(st.z===42?200:0)+(eng?120:0);
   gsap.to(pr,{v:price,duration:anim?.9:0,ease:'power3.out',onUpdate:()=>$('#tot').textContent='€ '+Math.round(pr.v).toLocaleString('ru-RU')});
   $('#sku').textContent=`MR${st.z}-${'STBR'[st.c]}${'OAVP'[st.d]}${'KBMR'[st.s]}`;
+  ORB.conf={metal:OC[st.c][1],dial:OD[st.d][1],strap:['cognac','black','bracelet','rubber'][st.s],size:st.z,eng};dispatchEvent(new CustomEvent('orb:conf',{detail:ORB.conf}));
   $('#fcfg').value=`Meridian ${st.z}: ${OC[st.c][0].toLowerCase()}, ${OD[st.d][0].toLowerCase()}, ${OS[st.s][0].toLowerCase()}${eng?', гравировка «'+eng+'»':''} — € ${price.toLocaleString('ru-RU')}`;
   if(anim&&!reduce) gsap.fromTo('#cw',{rotationY:-28,scale:.94,transformPerspective:900},{rotationY:0,scale:1,duration:1.1,ease:'expo.out'});}
 [['#oc','c'],['#od','d'],['#os','s']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.i;draw(true)}));
@@ -98,7 +102,7 @@ if(fine&&!reduce){
     el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();xt((e.clientX-r.left-r.width/2)*.3);yt((e.clientY-r.top-r.height/2)*.4)});
     el.addEventListener('mouseleave',()=>{gsap.to(el,{x:0,y:0,duration:1,ease:'elastic.out(1,.4)'})});});
   // наклон часов в герое за мышью
-  const hs=$('#hw'),rx=gsap.quickTo(hs,'rotationX',{duration:1.2,ease:'power3'}),ry=gsap.quickTo(hs,'rotationY',{duration:1.2,ease:'power3'});
+  const hs=$('#hws'),rx=gsap.quickTo(hs,'rotationX',{duration:1.2,ease:'power3'}),ry=gsap.quickTo(hs,'rotationY',{duration:1.2,ease:'power3'});
   gsap.set(hs,{transformPerspective:1400});
   $('#hero').addEventListener('mousemove',e=>{ry((e.clientX/innerWidth-.5)*26);rx(-(e.clientY/innerHeight-.5)*20)});
 }
@@ -163,7 +167,7 @@ function init(){
   const Z=[-170,-70,20,100,180,270];      // back..glass
   let active=-1;
   const setActive=i=>{if(i===active)return;active=i;
-    items.forEach((li,j)=>li.classList.toggle('on',j===i));
+    items.forEach((li,j)=>li.classList.toggle('on',j===i));ORB.xp.active=i;
     layers.forEach((l,j)=>gsap.to(l,{opacity:i<0||5-j===i?1:.35,duration:.5}));};
   gsap.set(layers,{z:(i)=>i*1.5});
   const xtl=gsap.timeline({scrollTrigger:{trigger:'#xp',start:'top top',end:'+=320%',pin:true,scrub:1,
@@ -172,6 +176,10 @@ function init(){
      .to(layers,{z:i=>Z[i]*(innerWidth<1000?.62:1),duration:1.4,ease:'power3.inOut',stagger:{each:.04,from:'end'}},'-=.25')
      .to('#rig',{rotationZ:-48,duration:2.4,ease:'none'},'<.4')
      .to({},{duration:.4});
+  // то же для 3D-модели из Blender
+  xtl.to(ORB.xp,{tilt:1,spin:-.56,scale:.92,duration:1,ease:'power2.inOut'},0)
+     .to(ORB.xp,{ex:1,duration:1.4,ease:'power3.inOut'},.75)
+     .to(ORB.xp,{spin:-.84,duration:2.4,ease:'none'},1.15);
 
   // бегущая строка с реакцией на скорость скролла
   const mq=gsap.to('#mq',{xPercent:-50,duration:38,ease:'none',repeat:-1});
@@ -187,7 +195,7 @@ function init(){
   const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#col',start:'top top',end:()=>'+='+dist(),pin:pin,scrub:1,invalidateOnRefresh:true,
     onUpdate:self=>{const i=Math.min(3,Math.round(self.progress*3));$('#cidx').textContent='0'+(i+1);
       gsap.set('#cbar',{scaleX:self.progress});pin.style.backgroundColor=COL[i].bg}}});
-  cards.forEach(c=>gsap.fromTo(c.querySelector('svg'),{rotation:-35,scale:.78},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'left 35%',scrub:true}}));
+  cards.forEach(c=>gsap.fromTo(c.querySelector('img'),{rotation:-35,scale:.78},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'left 35%',scrub:true}}));
 
   // фото: раскрытие маской
   $$('.rvl').forEach(f=>{const img=f.querySelector('img');
@@ -220,7 +228,7 @@ function init(){
 
 function staticState(){
   gsap.set('.rvl',{clipPath:'none'});
-  gsap.set('#rig',{rotationX:60,rotationZ:-32,scale:.86});
+  gsap.set('#rig',{rotationX:60,rotationZ:-32,scale:.86});Object.assign(ORB.xp,{tilt:1,ex:1,spin:-.56,scale:.92});
   const Z=[-170,-70,20,100,180,270];$$('.xp-l').forEach((l,i)=>gsap.set(l,{z:Z[i]*(innerWidth<1000?.62:1)}));
   $$('#xpl li').forEach(li=>li.classList.add('on'));
   $$('.cnt').forEach(c=>c.textContent=c.dataset.to);$$('.st').forEach(s=>s.style.setProperty('--p',1));

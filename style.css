@@ -139,8 +139,9 @@ em{font-style:italic;font-family:var(--serif);color:var(--acc)}
 .card{position:relative;width:clamp(300px,34vw,560px);flex:none;display:grid;grid-template-rows:auto auto;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.005));border-radius:4px;overflow:hidden}
 .card-v{position:relative;aspect-ratio:1.15;display:grid;place-items:center;overflow:hidden}
 .card-v::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.55}
-.card-v svg{position:relative;width:64%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:transform 1s var(--ease)}
-.card:hover .card-v svg{transform:scale(1.05) rotate(-4deg)}
+.card-v svg,.card-v img{position:relative;width:64%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:transform 1s var(--ease)}
+.card-v img{width:auto;height:94%;max-width:96%;object-fit:contain}
+.card:hover .card-v svg,.card:hover .card-v img{transform:scale(1.05) rotate(-4deg)}
 .card-n{position:absolute;left:22px;top:18px;font:400 11px var(--mono);letter-spacing:.18em;color:var(--mut)}
 .card-i{padding:22px 24px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .card-i h3{font:300 clamp(30px,2.6vw,44px)/1 var(--serif)}
@@ -294,3 +295,24 @@ em{font-style:italic;font-family:var(--serif);color:var(--acc)}
 .cur.big .cur-l{transform:none}
 @media (hover:hover) and (pointer:fine){body{cursor:auto}a,button,.hot{cursor:pointer}}
 @media not ((hover:hover) and (pointer:fine)){.cur{display:none!important}}
+
+/* ---------- 3D-модель (Blender → three.js) ---------- */
+.hero-3d{position:relative;width:100%;height:100%}
+.w3d{position:absolute;display:block;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+.gl3d .w3d{opacity:1}
+.hero-svg,.xp-rig,#cal,#cw{transition:opacity .8s}
+.gl3d .hero-svg,.gl3d .xp-rig,.gl3d #cal,.gl3d #cw{opacity:0}
+.hero-c{left:-45%;top:-45%;width:190%;height:190%;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 98%);mask:radial-gradient(closest-side,#000 62%,transparent 98%)}
+.xp-c{inset:0;width:100%;height:100%}
+.cal-disc{position:relative}
+.gl3d .cal-disc{background:radial-gradient(circle at 50% 45%,#1d2024,#0b0c0e 68%);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+.cal-c{inset:0;width:100%;height:100%;border-radius:50%}
+.hot3{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.gl3d .hot3{opacity:1}
+.hot3 .hot{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--acc);background:rgba(13,14,16,.82);color:var(--acc);font:500 11px var(--mono);display:grid;place-items:center;pointer-events:auto;transition:background .3s,color .3s;will-change:transform}
+.hot3 .hot::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:rgba(217,179,124,.18);animation:ping 2.2s var(--ease) infinite;z-index:-1}
+.hot3 .hot.on,.hot3 .hot:hover{background:var(--acc);color:#111}
+.conf-c{inset:0;width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.conf-c:active{cursor:grabbing}
+@media (prefers-reduced-motion: reduce){.hot3 .hot::before{animation:none}}
+.gl3d #cal{pointer-events:none}
