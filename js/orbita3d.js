@@ -116,7 +116,8 @@ function lite(mats){if(!small)return mats;for(const m of Object.values(mats)){m.
 function mount(el,build){if(!el)return;let st=null,busy=false;
   new IntersectionObserver(async es=>{const near=es[es.length-1].isIntersecting;
     if(near&&!st&&!busy){busy=true;await new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:400}));st=build();if(st)await st.show();busy=false}
-    else if(!near&&st&&!busy){st.destroy();st=null}},{rootMargin:'90% 0px'}).observe(el)}
+    /* сцену не уничтожаем: пересоздание контекста и шейдеров при каждом возврате давало подвисания; вне экрана она просто не рисуется */
+    },{rootMargin:'90% 0px'}).observe(el)}
 
 function loop(t){for(const s of stages)if(s.on)s.frame(t/1000);requestAnimationFrame(loop)}
 
