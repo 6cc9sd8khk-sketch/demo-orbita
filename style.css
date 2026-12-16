@@ -321,3 +321,12 @@ em{font-style:italic;font-family:var(--serif);color:var(--acc)}
 
 .col-prog{display:none}
 @media (max-width:1000px){.col-prog{display:flex}}
+
+/* ===== Редакция v6: без курсивных акцентов и моно-капса ===== */
+em{font-style:normal;color:inherit}
+.h2 em{font-weight:inherit}
+.hero-word{display:none}
+.hd nav a,.hd-btn{font:400 13px var(--sans);letter-spacing:.02em;text-transform:none}
+.mono{font:400 12px/1.5 var(--sans);letter-spacing:.04em;text-transform:none}
+.btn{padding:0 32px}
+.btn,.btn span{font:500 14px var(--sans);letter-spacing:.01em;text-transform:none}
