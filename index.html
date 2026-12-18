@@ -3,181 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORBITA — механические часы ручной сборки</title>
-<meta name="description" content="ORBITA Meridian — механические часы с калибром собственной сборки. 300 экземпляров в год. Соберите свою конфигурацию.">
+<title>ORBITA — механические часы ручной сборки, Москва</title>
+<meta name="description" content="Механические часы ручной сборки. 96 часов работы на каждые, пять суток проверки на приборе, 300 штук в год. Соберите свои и запишитесь на примерку.">
+<meta name="theme-color" content="#e4e4e0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&family=Manrope:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22none%22 stroke=%22%23D9B37C%22 stroke-width=%222%22/%3E%3Cpath d=%22M16 7v9l6 4%22 stroke=%22%23D9B37C%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="preload" href="model/meridian.glb?v=1" as="fetch" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e4e4e0' stroke='%23141518' stroke-width='2'/%3E%3Cpath d='M16 16V7M16 16l5 3' stroke='%23141518' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 19V5' stroke='%23a3122f' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
-<body class="is-loading">
+<body>
+<a class="skip" href="#main">К содержанию</a>
 
-<!-- прелоадер -->
-<div class="pl" id="pl" aria-hidden="true">
-  <svg class="pl-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="pl-prog" cx="100" cy="100" r="92"/></svg>
-  <div class="pl-mid"><span class="pl-word">ORBITA</span><span class="pl-num mono"><b id="pln">00</b> / 100</span></div>
-  <p class="pl-foot mono">Калибр OR-01 · Москва</p>
-</div>
-
-<div class="grain" aria-hidden="true"></div>
-<div class="bar" id="bar" aria-hidden="true"></div>
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-l" id="curl"></span></div>
-<div class="cur-dot" id="curd" aria-hidden="true"></div>
-
-<header class="hd">
-  <a class="logo" href="#top" aria-label="ORBITA — наверх">ORBITA</a>
-  <nav><a href="#xp">Механизм</a><a href="#col">Коллекция</a><a href="#conf">Конфигуратор</a><a href="#bout">Бутик</a></nav>
-  <a class="hd-btn mag" href="#conf"><span>Собрать свои</span></a>
+<header class="hd" id="hd">
+  <a class="logo" href="#top" aria-label="ORBITA, наверх">ORBITA</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#razbor">Устройство</a>
+    <a href="#pribor">Проверка</a>
+    <a href="#conf">Собрать</a>
+    <a href="#visit">Примерка</a>
+  </nav>
+  <p class="res" title="Пока вы листаете страницу, вы заводите часы">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle class="res-t" cx="14" cy="14" r="11" pathLength="100"/><circle class="res-a" id="resA" cx="14" cy="14" r="11" pathLength="100"/></svg>
+    <span>Завод <b id="resN">0</b>&nbsp;ч из&nbsp;72</span>
+  </p>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- 1. ГЕРОЙ -->
-<section class="hero" id="hero">
-  <div class="hero-word" aria-hidden="true"><span>O</span><span>R</span><span>B</span><span>I</span><span>T</span><span>A</span></div>
-  <div class="hero-watch" id="hwWrap"><div class="hero-glow"></div><div class="hero-3d" id="hw" role="img" aria-label="Часы ORBITA показывают текущее время в Москве"><svg class="hero-svg" id="hws" viewBox="0 0 400 400"></svg></div></div>
+<section class="hero" id="top" aria-labelledby="h1">
+  <h1 id="h1">Мы не торопимся.<br>Они — тоже.</h1>
+  <figure class="hero-w">
+    <div class="watch" id="hw" role="img" aria-label="Часы ORBITA показывают ваше время"></div>
+    <figcaption class="hero-c">
+      <span id="hcap">Ставим ваше время…</span>
+      <button class="lis" id="lis" type="button">Послушать ход</button>
+    </figcaption>
+  </figure>
   <div class="hero-l">
-    <p class="mono hero-k"><i class="dot"></i>Meridian · калибр OR-01</p>
-    <h1 class="hero-h split">Время, собранное <em>вручную</em></h1>
-  </div>
-  <div class="hero-r">
-    <p class="hero-d">172 детали. 96 часов сборки. Подпись мастера на мосту механизма. Тираж — 300 экземпляров в год.</p>
-    <a class="btn btn-f mag" href="#conf" data-cur="Собрать"><span>Собрать свои</span></a>
-  </div>
-  <div class="hero-b mono">
-    <span>Москва, сейчас <b id="clk">--:--:--</b></span>
-    <span class="hero-scroll">Листайте<i></i></span>
-    <span>Тираж 2026 · <b>118</b> / 300</span>
-  </div>
-</section>
-
-<!-- 2. МАНИФЕСТ -->
-<section class="mf">
-  <p class="mono sec-k">01 — Философия</p>
-  <p class="mf-t" id="mft">Мы делаем часы, которые не нужно заряжать, обновлять и менять каждые три года. Они идут от движения вашей руки — и переживут любой смартфон.</p>
-  <div class="stats">
-    <div class="st"><span class="mono">Запас хода</span><b><span class="cnt" data-to="72">0</span><small>ч</small></b><p>Сняли в пятницу — в понедельник они всё ещё идут.</p></div>
-    <div class="st"><span class="mono">Точность в сутки</span><b>±<span class="cnt" data-to="4">0</span><small>с</small></b><p>Регулировка в пяти положениях.</p></div>
-    <div class="st"><span class="mono">Водозащита</span><b><span class="cnt" data-to="100">0</span><small>м</small></b><p>Винтовая головка, сапфир с двух сторон.</p></div>
-    <div class="st"><span class="mono">Гарантия</span><b><span class="cnt" data-to="10">0</span><small>лет</small></b><p>И обслуживание раз в 5 лет бесплатно.</p></div>
-  </div>
-</section>
-
-<!-- 3. РАЗБОР ЧАСОВ (pin) -->
-<section class="xp" id="xp">
-  <div class="xp-in">
-    <div class="xp-txt">
-      <p class="mono sec-k">02 — Устройство</p>
-      <h2 class="h2 split">Шесть слоёв. <em>Ни одного</em> лишнего.</h2>
-      <ol class="xp-list" id="xpl">
-        <li><span class="mono">01</span><b>Сапфировое стекло</b><p>Антибликовое покрытие в 7 слоёв, твёрдость 9 по Моосу.</p></li>
-        <li><span class="mono">02</span><b>Стрелки «дофин»</b><p>Гранёные, полированные вручную. Секундная — с золотым противовесом.</p></li>
-        <li><span class="mono">03</span><b>Корпус 316L</b><p>Фрезеруется из цельного бруска, полировка вручную — 4 часа.</p></li>
-        <li><span class="mono">04</span><b>Циферблат «солнечные лучи»</b><p>Гильоше нанесено на станке 1930-х годов.</p></li>
-        <li><span class="mono">05</span><b>Калибр OR-01</b><p>28 800 полуколебаний в час, 72 часа запаса хода.</p></li>
-        <li><span class="mono">06</span><b>Задняя крышка</b><p>Винтовая, с номером экземпляра из 300 и вашей гравировкой.</p></li>
-      </ol>
-    </div>
-    <div class="xp-stage"><div class="xp-rig" id="rig"></div></div>
-    <p class="xp-hint mono">Прокручивайте — часы разберутся на слои</p>
-  </div>
-</section>
-
-<!-- 4. БЕГУЩАЯ СТРОКА -->
-<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"><span>Время, собранное вручную</span><i>✦</i><span>Москва · с 2017</span><i>✦</i><span>300 экземпляров в год</span><i>✦</i><span>Время, собранное вручную</span><i>✦</i><span>Москва · с 2017</span><i>✦</i><span>300 экземпляров в год</span><i>✦</i></div></div>
-
-<!-- 5. КОЛЛЕКЦИЯ (горизонтальный скролл) -->
-<section class="col" id="col">
-  <div class="col-pin">
-    <div class="col-head"><p class="mono sec-k">03 — Коллекция Meridian</p><h2 class="h2 split">Четыре характера.<br><em>Один калибр.</em></h2></div>
-    <div class="col-track" id="ctrack"></div>
-    <div class="col-prog mono"><span id="cidx">01</span><i><b id="cbar"></b></i><span>04</span></div>
-  </div>
-</section>
-
-<!-- 6. РЕДАКЦИОННЫЙ БЛОК С ФОТО -->
-<section class="ed">
-  <figure class="ed-a rvl"><img src="img/p13.webp" alt="Часы Meridian на руке за рулём" loading="lazy"><figcaption class="mono">Meridian 39 · кожа «коньяк»</figcaption></figure>
-  <blockquote class="ed-q"><p class="split">«Часы, которые замечают <em>не сразу</em> — и помнят долго»</p><cite class="mono">Марк Петров, основатель</cite></blockquote>
-  <figure class="ed-b rvl"><img src="img/p4.webp" alt="Циферблат из мрамора" loading="lazy"><figcaption class="mono">Серия «Мрамор» · 30 шт.</figcaption></figure>
-</section>
-
-<!-- 7. КАЛИБР -->
-<section class="cal" id="mech">
-  <div class="cal-l">
-    <p class="mono sec-k">04 — Калибр OR-01</p>
-    <h2 class="h2 split">Загляните под <em>сапфир</em></h2>
-    <div class="cal-list" id="ml"></div>
-  </div>
-  <div class="cal-r"><div class="cal-disc"><svg viewBox="0 0 500 500" id="cal"></svg></div></div>
-</section>
-
-<!-- 8. КОНФИГУРАТОР -->
-<section class="conf" id="conf">
-  <div class="conf-head"><p class="mono sec-k">05 — Конфигуратор</p><h2 class="h2 split">Соберите <em>свои</em> Meridian</h2></div>
-  <div class="cg">
-    <div class="stage" data-cur="Покрутите"><span class="mono stage-n" id="cn">Meridian 39</span><div class="stage-glow" id="sglow"></div><svg id="cw" viewBox="0 0 400 560"></svg><span class="mono stage-s" id="sku"></span></div>
-    <div class="opts">
-      <div class="opt"><div class="opt-h mono"><span>Корпус</span><span id="lc"></span></div><div class="sw" id="oc"></div></div>
-      <div class="opt"><div class="opt-h mono"><span>Циферблат</span><span id="ld"></span></div><div class="sw" id="od"></div></div>
-      <div class="opt"><div class="opt-h mono"><span>Ремешок</span><span id="ls"></span></div><div class="sw" id="os"></div></div>
-      <div class="opt"><div class="opt-h mono"><span>Диаметр</span></div><div class="sz" id="oz"><button type="button" data-z="36">36 мм</button><button type="button" class="on" data-z="39">39 мм</button><button type="button" data-z="42">42 мм</button></div></div>
-      <div class="opt"><div class="opt-h mono"><span>Гравировка на крышке</span><span>+ € 120</span></div><input class="eng" id="eg" maxlength="18" placeholder="До 18 символов" aria-label="Текст гравировки"></div>
-      <div class="sum"><div><span class="mono">Итого · изготовление 6 недель</span><b id="tot">€ 3 900</b></div><a class="btn btn-f mag" href="#bout" id="ord"><span>Забронировать</span></a></div>
+    <p class="lead">Механические часы ручной сборки из Москвы. На каждые уходит 96 часов работы и пять суток проверки на приборе. Делаем 300 штук в год.</p>
+    <div class="cta">
+      <a class="btn" href="#conf">Собрать свои</a>
+      <a class="btn btn-o" href="#visit">Записаться на примерку</a>
     </div>
   </div>
 </section>
 
-<!-- 9. МАНУФАКТУРА -->
-<section class="man" id="hist">
-  <div class="man-top">
-    <p class="mono sec-k">06 — Мануфактура</p>
-    <h2 class="h2 split">Маленькая мастерская на Патриаршиее, где делают <em>большие</em> вещи</h2>
-  </div>
-  <div class="man-g">
-    <figure class="man-a rvl"><img src="img/p22.webp" alt="Старинная гравюра часового механизма" loading="lazy"></figure>
-    <figure class="man-b rvl"><img src="img/p10.webp" alt="Карманные часы XVIII века из архива мастерской" loading="lazy"><figcaption class="mono">Из архива реставрации · 1760-е</figcaption></figure>
-  </div>
-  <div class="tl" id="tl">
-    <div class="tl-i"><b>2017</b><p>Два часовщика открывают мастерскую по реставрации винтажных часов.</p></div>
-    <div class="tl-i"><b>2020</b><p>Первый собственный корпус — серия из 30 экземпляров разошлась за неделю.</p></div>
-    <div class="tl-i"><b>2023</b><p>Калибр OR-01: наш мост, ротор и ручная отделка.</p></div>
-    <div class="tl-i"><b>2026</b><p>Meridian — коллекция с конфигуратором и бутиком в Москве.</p></div>
+<section class="sec" id="sec" aria-labelledby="secH">
+  <div class="wrap">
+    <h2 id="secH">Одна секунда — восемь шагов</h2>
+    <div class="ruler" id="ruler" aria-hidden="true">
+      <div class="rl rl-m" id="rlM"><span class="rl-l">ORBITA</span><div class="rl-tr"><i class="rl-f"></i><span class="rl-d"></span><i class="rl-n"></i></div></div>
+      <div class="rl rl-q" id="rlQ"><span class="rl-l">Кварц</span><div class="rl-tr"><i class="rl-f"></i><span class="rl-d"></span><i class="rl-n"></i></div></div>
+      <div class="rl rl-s"><span></span><div class="rl-sc"><b style="left:0">0</b><b style="left:33.333%">1 с</b><b style="left:66.667%">2 с</b><b style="left:100%">3 с</b></div></div>
+    </div>
+    <div class="sec-tx">
+      <p>Внутри качается баланс: четыре раза туда и&nbsp;четыре обратно за&nbsp;секунду. Каждый удар толкает секундную стрелку на&nbsp;маленький шаг. 28&nbsp;800 ударов в&nbsp;час.</p>
+      <p>Кварц прыгает раз в&nbsp;секунду. Он точнее и&nbsp;дешевле, мы не&nbsp;спорим. Зато эти часы можно отдать внуку, и&nbsp;их&nbsp;починят.</p>
+    </div>
   </div>
 </section>
 
-<!-- 10. БУТИК -->
-<section class="bout" id="bout">
-  <div class="bout-l">
-    <p class="mono sec-k">07 — Бутик</p>
-    <h2 class="h2 split">Примерьте <em>в&nbsp;бутике</em> или закажите доставку</h2>
-    <p class="bout-d">Москва, ул. Петровка. Только по записи — чтобы мастер уделил вам час и показал механизм под лупой.</p>
+<section class="rz" id="razbor" aria-labelledby="rzH">
+  <div class="wrap rz-hd">
+    <h2 id="rzH">96 часов на&nbsp;одни часы</h2>
+    <p>Это двенадцать рабочих дней одного мастера. Поэтому мы делаем 300 штук в&nbsp;год, а&nbsp;не&nbsp;3000, и&nbsp;поэтому они стоят от&nbsp;340&nbsp;000&nbsp;₽. Вот куда уходят эти часы.</p>
   </div>
-  <div class="bout-r">
-    <form id="f" novalidate>
-      <label class="fl"><input required placeholder=" " autocomplete="name"><span>Имя*</span></label>
-      <label class="fl"><input required placeholder=" " autocomplete="tel"><span>Телефон или e-mail*</span></label>
-      <label class="fl fl-s"><select id="fs"><option>Хочу примерить в бутике</option><option>Доставка по России</option><option>Доставка в другую страну</option></select><span>Формат</span></label>
-      <label class="fl"><input id="fcfg" readonly placeholder=" "><span>Конфигурация</span></label>
-      <button class="btn btn-f mag" type="submit"><span>Отправить заявку</span></button>
+  <div class="wrap rz-g">
+    <div class="rz-fig">
+      <div class="rz-st">
+        <svg class="rz-svg" id="rzS" viewBox="0 0 480 600" role="img" aria-label="Часы в разборе: стекло, корпус, стрелки, циферблат, калибр, крышка"></svg>
+        <p class="rz-n"><b id="rzN">0</b> <span id="rzU">часов из 96</span></p>
+      </div>
+    </div>
+    <ol class="rz-l" id="rzL">
+      <li data-h="1"><h3>Стекло <span>1 час</span></h3><p>Сапфир мы не делаем, покупаем в&nbsp;Швейцарии. Наша работа — посадить его так, чтобы часы держали 100&nbsp;метров воды.</p></li>
+      <li data-h="19"><h3>Корпус <span>19 часов</span></h3><p>Фрезеруем из&nbsp;бруска стали. Потом четыре часа полируем фаски и&nbsp;сатинируем бока. Руками, без&nbsp;барабана.</p></li>
+      <li data-h="6"><h3>Стрелки <span>6 часов</span></h3><p>Каждую грань полируем отдельно. Секундную красим в&nbsp;цвет рубина — того, на&nbsp;котором качается баланс.</p></li>
+      <li data-h="14"><h3>Циферблат <span>14 часов</span></h3><p>Лучи режем на&nbsp;гильоширном станке 1934 года. Потом шесть слоёв лака и&nbsp;двенадцать меток, каждую ставим пинцетом.</p></li>
+      <li data-h="52"><h3>Калибр OR-01 <span>52 часа</span></h3><p>172 детали, 25 рубиновых камней, смазка в&nbsp;сорока точках. Половина времени уходит на&nbsp;регулировку: баланс должен бить ровно 28&nbsp;800 раз в&nbsp;час.</p></li>
+      <li data-h="4"><h3>Крышка <span>4 часа</span></h3><p>Гравируем номер из&nbsp;трёхсот и&nbsp;ваши слова, если они есть. Сквозь сапфировое окно видно, как работает механизм.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pr" id="pribor" aria-labelledby="prH">
+  <div class="wrap pr-g">
+    <div class="pr-t">
+      <h2 id="prH">Пять суток на&nbsp;приборе</h2>
+      <p>Собранные часы лежат на&nbsp;приборе 120 часов. Каждые сутки мы&nbsp;поворачиваем их в&nbsp;новое положение — так их носят в&nbsp;жизни: на&nbsp;столе, на&nbsp;руке, в&nbsp;кармане.</p>
+      <p>Если средний ход выходит за&nbsp;норму хронометра, от&nbsp;−4 до&nbsp;+6 секунд в&nbsp;сутки, часы возвращаются к&nbsp;мастеру. Сертификат мы&nbsp;не&nbsp;покупаем. Распечатку с&nbsp;прибора кладём в&nbsp;коробку, и&nbsp;это распечатка именно ваших часов.</p>
+    </div>
+    <div class="tg">
+      <div class="tg-scr">
+        <canvas id="tgC" aria-hidden="true"></canvas>
+        <p class="tg-cap"><span>Часы № 119</span><span id="tgD">сутки 1 из 5</span></p>
+      </div>
+      <dl class="tg-r">
+        <div><dt>Ход</dt><dd id="tgR">+2 с/сут</dd></div>
+        <div><dt>Амплитуда</dt><dd id="tgA">292°</dd></div>
+        <div><dt>Погрешность удара</dt><dd id="tgB">0,2 мс</dd></div>
+        <div><dt>Частота</dt><dd>28&nbsp;800/ч</dd></div>
+      </dl>
+      <div class="tg-p" id="tgP" role="group" aria-label="Положение часов на приборе"></div>
+      <p class="tg-s">Средний ход за пять суток <b>+3 с/сут</b>, разброс между положениями 4&nbsp;секунды. В&nbsp;норме, отдаём.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cf" id="conf" aria-labelledby="cfH">
+  <div class="wrap cf-hd">
+    <h2 id="cfH">Соберите свои</h2>
+    <p>Сделаем за&nbsp;шесть недель. В&nbsp;этом году собрано 118 из&nbsp;300, ваши будут 119-ми.</p>
+  </div>
+  <div class="wrap cf-g">
+    <div class="cf-st">
+      <div class="cf-fl" id="cfFl">
+        <div class="cf-f cf-front" id="cfFr" role="img"></div>
+        <div class="cf-f cf-back" id="cfBk" role="img" aria-hidden="true"></div>
+      </div>
+      <button class="cf-turn" id="cfTurn" type="button" aria-pressed="false">Перевернуть</button>
+    </div>
+    <form class="cf-o" id="cfF" novalidate>
+      <fieldset>
+        <legend>Корпус</legend>
+        <div class="ch">
+          <label><input type="radio" name="metal" value="steel" checked><span>Сталь</span></label>
+          <label><input type="radio" name="metal" value="ti"><span>Титан <small>+40&nbsp;000&nbsp;₽</small></span></label>
+          <label><input type="radio" name="metal" value="bronze"><span>Бронза <small>+30&nbsp;000&nbsp;₽</small></span></label>
+        </div>
+        <p class="nt" id="ntM"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Циферблат</legend>
+        <div class="ch">
+          <label><input type="radio" name="dial" value="opal" checked><span><i style="--c:#d6d6d1"></i>Опал</span></label>
+          <label><input type="radio" name="dial" value="obs"><span><i style="--c:#1f2023"></i>Обсидиан</span></label>
+          <label><input type="radio" name="dial" value="olive"><span><i style="--c:#5e6644"></i>Олива</span></label>
+          <label><input type="radio" name="dial" value="adr"><span><i style="--c:#24557a"></i>Адриатика</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Ремешок</legend>
+        <div class="ch">
+          <label><input type="radio" name="strap" value="cognac" checked><span><i style="--c:#8a5a33"></i>Коньячная кожа</span></label>
+          <label><input type="radio" name="strap" value="black"><span><i style="--c:#1d1d1f"></i>Чёрная кожа</span></label>
+          <label><input type="radio" name="strap" value="bracelet"><span>Браслет <small>+45&nbsp;000&nbsp;₽</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Диаметр</legend>
+        <div class="ch">
+          <label><input type="radio" name="size" value="36"><span>36 мм</span></label>
+          <label><input type="radio" name="size" value="39" checked><span>39 мм</span></label>
+          <label><input type="radio" name="size" value="42"><span>42 мм</span></label>
+        </div>
+        <p class="nt" id="ntS"></p>
+      </fieldset>
+      <div class="eng">
+        <label for="cfE">Гравировка на крышке <small>+6&nbsp;000&nbsp;₽</small></label>
+        <input id="cfE" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Например: Папе, 60">
+        <p class="nt">До 18 знаков. Пока вы пишете, часы повернутся крышкой к&nbsp;вам.</p>
+      </div>
+      <div class="sum">
+        <p class="sum-t">Итого <b id="cfT">340&nbsp;000&nbsp;₽</b></p>
+        <p class="nt">Предоплата 30&nbsp;%, остальное — когда заберёте. Гарантия 10 лет, обслуживание раз в&nbsp;пять лет бесплатно.</p>
+        <a class="btn" id="cfGo" href="#visit">Записаться на примерку</a>
+      </div>
     </form>
-    <div class="ok" id="ok" hidden><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M18 31 L27 39 L43 22"/></svg><h3>Спасибо</h3><p>Менеджер бутика свяжется с вами, чтобы подтвердить время визита и конфигурацию.</p></div>
   </div>
 </section>
+
+<section class="vs" id="visit" aria-labelledby="vsH">
+  <div class="wrap vs-g">
+    <div class="vs-t">
+      <h2 id="vsH">Час с мастером</h2>
+      <p>Мастер снимет крышку, даст посмотреть в&nbsp;лупу и&nbsp;подберёт размер по&nbsp;руке. Покупать после этого не&nbsp;обязательно.</p>
+      <p class="adr">Москва, Хохловский переулок, 7, второй этаж<br>Понедельник — суббота, с&nbsp;11:00 до&nbsp;20:00</p>
+      <figure class="lp">
+        <div class="lp-g" id="lp"><img src="img/loupe.webp" width="760" height="760" alt="Механизм часов крупным планом: колесо, винты и рубиновые камни" loading="lazy" decoding="async"></div>
+        <figcaption>Под лупой видны рубиновые камни. На&nbsp;них вращаются оси колёс, поэтому механизм служит десятилетиями.</figcaption>
+      </figure>
+    </div>
+    <form class="vs-f" id="vsF" novalidate>
+      <fieldset><legend>День</legend><div class="dy" id="dy"></div></fieldset>
+      <fieldset><legend>Время</legend><div class="tm" id="tm"></div></fieldset>
+      <label class="fld">Имя<input id="vsN" autocomplete="name" required></label>
+      <label class="fld">Телефон<input id="vsP" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
+      <label class="fld">Какие часы примерить<input id="vsC" readonly></label>
+      <p class="err" id="vsE" role="alert"></p>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+    <div class="ok" id="vsOk" hidden tabindex="-1">
+      <p class="ok-h">Записали</p>
+      <p id="vsOkT"></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="ft">
-  <div class="ft-word" aria-hidden="true"><span>O</span><span>R</span><span>B</span><span>I</span><span>T</span><span>A</span></div>
-  <div class="ft-row mono"><span>© 2026 ORBITA Watches · Москва</span><span>Демо-проект студии noise. Компания вымышленная.</span><a href="#top">Наверх ↑</a></div>
+  <div class="wrap">
+    <p class="ft-w">Заведено на&nbsp;<b id="ftN">0</b>&nbsp;<span id="ftU">часов</span></p>
+    <p class="ft-s">Пока вы листали, вы их завели. Можно снять часы в&nbsp;пятницу: в&nbsp;понедельник они ещё будут идти.</p>
+    <div class="ft-r">
+      <span>ORBITA, Москва, 2026</span>
+      <span>Демо-проект студии noise. Компания вымышленная.</span>
+      <span>Фото механизма: asternecky, CC0</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </div>
 </footer>
 
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
-<script src="js/SplitText.min.js"></script>
-<script src="js/lenis.min.js"></script>
-<script src="watch.js"></script>
-<script src="app.js?v=4"></script>
-<script type="module" src="js/orbita3d.js?v=4"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
