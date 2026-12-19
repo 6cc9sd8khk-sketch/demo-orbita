@@ -1,6 +1,9 @@
-loupe.webp — фрагмент фото «Closeup of Seiko 7S26A automatic watch movement», автор asternecky,
-WordPress Photo Directory, лицензия CC0 (атрибуция не требуется).
-https://wordpress.org/photos/photo/4936392006/
-Кадрировано и уменьшено. Логотипов и надписей во фрагменте нет.
+Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
 
-Все рисунки часов (циферблат, разбор, конфигуратор) — векторные, нарисованы в коде (app.js).
+p4.webp  Watch Time — Mike Petrucci (stocksnap, cc0) https://stocksnap.io/photo/watch-time-XDWXIWFBDK
+p13.webp  Watch Hands — Paulina Lohunko (stocksnap, cc0) https://stocksnap.io/photo/watch-hands-U4EOB3QN5X
+p10.webp  File:Abraham Lincoln's pocket watch and fob, c. 1850, etched in 1861 by watchmaker Jonathan Dillon in Washington, DC - National Museum of American History - DSC06153.JPG — Daderot (wikimedia, cc0) https://commons.wikimedia.org/w/index.php?curid=26709517
+p22.webp  Closeup of Seiko 7S26A automatic watch movement — asternecky (wordpress, cc0) https://wordpress.org/photos/photo/4936392006/
+
+HDRI hdr/studio_1k.hdr — Studio Small 09, Poly Haven (CC0) https://polyhaven.com/a/studio_small_09
+3D-модель часов, рендеры r-*.webp — собственные (blender/watch.py, Blender 5.3 + Cycles).
